@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24104f">
+<title>Menu Latihan SAS Seni | UPT SDN 160 GRESIK</title>
+
+<style>
+:root {
+    --purple: #24104f;
+    --violet: #6336a5;
+    --cyan: #64e8ed;
+    --gold: #ffd36b;
+    --pink: #ff83bd;
+    --white: #ffffff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    min-height:100vh;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:
+        radial-gradient(circle at 13% 15%, #ff9d6c 0, transparent 29%),
+        radial-gradient(circle at 87% 78%, #28c8c1 0, transparent 34%),
+        radial-gradient(circle at 52% 0%, #8654c5 0, transparent 42%),
+        linear-gradient(135deg,#24104f,#392071 55%,#101d50);
+    color:white; display:flex; justify-content:center; align-items:center;
+    padding:25px 15px; overflow-x:hidden; position:relative;
+}
+.decoration {
+    position:fixed; font-size:38px; opacity:.68; pointer-events:none;
+    animation:float 5s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px #ffffff44);
+}
+.d1{top:9%;left:7%}.d2{top:18%;right:8%;animation-delay:1s}
+.d3{bottom:15%;left:10%;animation-delay:2s}
+.d4{bottom:12%;right:9%;animation-delay:1.5s}
+.d5{top:48%;left:3%;font-size:27px;animation-delay:.7s}
+.d6{top:52%;right:3%;font-size:27px;animation-delay:1.7s}
+@keyframes float {
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-22px) rotate(8deg)}
+}
+.container {
+    width:100%;max-width:900px;text-align:center;position:relative;z-index:2;
+    animation:appear 1s ease;
+}
+@keyframes appear {
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.school {
+    font-size:15px;font-weight:900;letter-spacing:3px;color:var(--cyan);
+    margin-bottom:12px;text-shadow:0 0 12px #64e8ed99;
+}
+.art-icon {
+    font-size:72px;margin-bottom:8px;display:inline-block;
+    filter:drop-shadow(0 0 15px #ffd36b99);
+    animation:art 3s ease-in-out infinite;
+}
+@keyframes art {
+    0%,100%{transform:translateY(0) rotate(-6deg)}
+    50%{transform:translateY(-12px) rotate(6deg)}
+}
+.title {
+    font-size:clamp(42px,8vw,72px);font-weight:1000;letter-spacing:5px;
+    color:white;text-shadow:0 0 20px #b58aff,0 5px 0 #382071;
+}
+.subtitle {
+    color:var(--gold);font-size:clamp(17px,3vw,25px);font-weight:1000;
+    letter-spacing:3px;margin-top:5px;text-shadow:0 0 12px #ffd36b80;
+}
+.theme {
+    display:inline-block;margin-top:12px;padding:9px 20px;border-radius:30px;
+    background:linear-gradient(135deg,#ff83bd,#ffb45e);color:#54234b;
+    font-size:13px;font-weight:1000;letter-spacing:1px;
+    box-shadow:0 5px 18px #0004;
+}
+.description {
+    color:#eee7ff;font-size:15px;line-height:1.7;margin:20px 0 30px;
+}
+.menu-title {
+    font-size:17px;font-weight:1000;color:var(--cyan);margin-bottom:18px;
+    letter-spacing:2px;text-shadow:0 0 10px #64e8ed80;
+}
+.menu-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.menu-card {
+    position:relative;text-decoration:none;color:white;
+    background:linear-gradient(145deg,rgba(115,68,173,.96),rgba(28,25,83,.98));
+    border:2px solid #b58aff88;border-radius:22px;padding:23px 12px;
+    min-height:140px;box-shadow:0 9px 25px #0005;transition:.3s ease;
+    overflow:hidden;animation:cardAppear .7s both;
+}
+.menu-card:nth-child(1){animation-delay:.1s}
+.menu-card:nth-child(2){animation-delay:.2s}
+.menu-card:nth-child(3){animation-delay:.3s}
+.menu-card:nth-child(4){animation-delay:.4s}
+.menu-card:nth-child(5){animation-delay:.5s}
+@keyframes cardAppear {
+    from{opacity:0;transform:translateY(25px) scale(.9)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+.menu-card::before {
+    content:"";position:absolute;top:-100%;left:-50%;width:50%;height:300%;
+    background:#ffffff20;transform:rotate(30deg);transition:.5s;
+}
+.menu-card:hover::before{left:120%}
+.menu-card:hover {
+    transform:translateY(-9px) scale(1.035);border-color:var(--gold);
+    box-shadow:0 0 30px #ffd36b66;
+    background:linear-gradient(145deg,#8957c4,#373080);
+}
+.menu-card .number {
+    font-size:39px;font-weight:1000;color:var(--gold);
+    text-shadow:0 3px 10px #0005;
+}
+.menu-card .name {font-size:17px;font-weight:1000;margin-top:5px;letter-spacing:1px}
+.menu-card .desc {font-size:11px;color:#e4d9ff;margin-top:6px}
+.menu-card .arrow {
+    position:absolute;right:15px;top:13px;font-size:22px;color:var(--cyan);
+    transition:.3s;
+}
+.menu-card:hover .arrow{transform:translateX(6px);color:var(--gold)}
+.menu-card:last-child {
+    grid-column:1/-1;max-width:50%;width:100%;justify-self:center;
+}
+.back-button {
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:30px;padding:14px 28px;
+    background:linear-gradient(135deg,#ffd36b,#ff963d);color:#29134f;
+    text-decoration:none;font-size:15px;font-weight:1000;letter-spacing:1px;
+    border-radius:15px;border:2px solid #ffffff99;
+    box-shadow:0 6px 20px #ffca5550;transition:.3s ease;
+}
+.back-button:hover {
+    transform:translateY(-5px);box-shadow:0 0 25px #ffca5599;
+    background:linear-gradient(135deg,#ffe69b,#ffb52e);
+}
+.footer {
+    margin-top:35px;padding-top:18px;border-top:1px solid #ffffff33;
+    color:#d8d0f0;font-size:12px;letter-spacing:1px;line-height:1.8;
+}
+.footer strong{color:var(--gold);font-size:14px}
+@media(max-width:480px) {
+    .menu-grid{gap:10px}
+    .menu-card{min-height:120px;padding:18px 8px;border-radius:17px}
+    .menu-card .number{font-size:31px}
+    .menu-card .name{font-size:14px}
+    .menu-card .desc{font-size:10px}
+    .school{font-size:12px;letter-spacing:2px}
+    .menu-card:last-child{max-width:100%}
+    .back-button{width:100%;max-width:300px;font-size:13px}
+    .decoration{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="decoration d1">🎨</div>
+<div class="decoration d2">🖌️</div>
+<div class="decoration d3">🎭</div>
+<div class="decoration d4">🎵</div>
+<div class="decoration d5">✦</div>
+<div class="decoration d6">✧</div>
+
+<div class="container">
+    <div class="school">UPT SDN 160 GRESIK</div>
+    <div class="art-icon">🎨</div>
+    <h1 class="title">SAS</h1>
+    <div class="subtitle">SENI</div>
+    <div class="theme">🎨 GALERI KREATIVITAS DAN EKSPRESI SENI</div>
+
+    <p class="description">
+        SUMATIF AKHIR SEMESTER
+        <br>
+        Siap menjelajahi dunia seni dan kreativitas?
+        <br>
+        Pilih latihan, asah imajinasi, dan tunjukkan kemampuan terbaikmu!
+    </p>
+
+    <div class="menu-title">✦ PILIH LATIHAN SAS SENI ✦</div>
+
+    <div class="menu-grid">
+        <a href="../Seni/sas/latihan1.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="number">01</div>
+            <div class="name">LATIHAN 1</div>
+            <div class="desc">🎨 Kenali Unsur Seni</div>
+        </a>
+        <a href="../Seni/sas/latihan2.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="number">02</div>
+            <div class="name">LATIHAN 2</div>
+            <div class="desc">🖌️ Eksplorasi Teknik Berkarya</div>
+        </a>
+        <a href="../Seni/sas/latihan3.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="number">03</div>
+            <div class="name">LATIHAN 3</div>
+            <div class="desc">🎭 Jelajahi Ragam Seni</div>
+        </a>
+        <a href="../Seni/sas/latihan4.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="number">04</div>
+            <div class="name">LATIHAN 4</div>
+            <div class="desc">🎵 Asah Apresiasi Seni</div>
+        </a>
+        <a href="../Seni/sas/latihan5.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="number">05</div>
+            <div class="name">LATIHAN 5</div>
+            <div class="desc">🏆 Tantangan Kreativitas Terakhir</div>
+        </a>
+    </div>
+
+    <a href="sas1.html" class="back-button">
+        <span>⬅</span>
+        KEMBALI KE MENU SAS
+    </a>
+
+    <div class="footer">
+        <strong>🌟 BERKREASI, BERIMAJINASI, DAN TERUS BERPRESTASI! 🌟</strong>
+        <br>
+        © 2026 UPT SDN 160 GRESIK
+        <br>
+        MENU LATIHAN SUMATIF AKHIR SEMESTER SENI
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b3b">
+<title>Menu Latihan SAS Koding | UPT SDN 160 GRESIK</title>
+
+<style>
+:root {
+    --navy: #071b3b;
+    --blue: #123d78;
+    --cyan: #42e8ff;
+    --green: #63f5bd;
+    --yellow: #ffdc70;
+    --white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 12% 12%, rgba(0,190,255,.28), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(89,255,190,.18), transparent 34%),
+        linear-gradient(135deg, #030d24, #0a2855 55%, #06152f);
+    position: relative;
+}
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: .28;
+    pointer-events: none;
+    animation: glow 7s ease-in-out infinite alternate;
+}
+body::before { background: #18dfff; top: -110px; left: -90px; }
+body::after { background: #52ffc0; bottom: -110px; right: -90px; animation-delay: 2s; }
+
+@keyframes glow {
+    from { transform: scale(.8); }
+    to { transform: scale(1.3); }
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-11px) rotate(3deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    animation: appear .8s ease;
+}
+.school {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px rgba(66,232,255,.55);
+}
+.code-icon {
+    font-size: 67px;
+    margin-bottom: 7px;
+    display: inline-block;
+    filter: drop-shadow(0 0 16px rgba(66,232,255,.8));
+    animation: float 3s ease-in-out infinite;
+}
+.title {
+    font-size: clamp(48px, 8vw, 78px);
+    font-weight: 1000;
+    letter-spacing: 8px;
+    line-height: 1;
+    color: white;
+    text-shadow: 0 0 10px var(--cyan), 0 0 30px rgba(66,232,255,.6);
+}
+.subtitle {
+    color: var(--yellow);
+    font-size: clamp(18px, 4vw, 27px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-top: 12px;
+    text-shadow: 0 0 15px rgba(255,220,112,.3);
+}
+.description {
+    color: #d9f4ff;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 18px 0 25px;
+}
+.motivation {
+    display: inline-block;
+    padding: 11px 22px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(99,245,189,.55);
+    border-radius: 30px;
+    background: rgba(99,245,189,.10);
+    color: #aaffd7;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 0 20px rgba(99,245,189,.12);
+}
+.menu-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--cyan);
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.menu-card {
+    position: relative;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(145deg, rgba(23,91,155,.9), rgba(5,25,61,.97));
+    border: 1px solid rgba(66,232,255,.48);
+    border-radius: 22px;
+    padding: 22px 12px;
+    min-height: 145px;
+    box-shadow: 0 9px 25px rgba(0,0,0,.28), inset 0 0 18px rgba(66,232,255,.05);
+    transition: .3s ease;
+    overflow: hidden;
+}
+.menu-card::before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    background: rgba(66,232,255,.11);
+    border-radius: 50%;
+    top: -68px;
+    right: -38px;
+}
+.menu-card::after {
+    content: "</>";
+    position: absolute;
+    left: 13px;
+    bottom: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 900;
+    color: rgba(66,232,255,.22);
+}
+.menu-card:hover {
+    transform: translateY(-8px) scale(1.025);
+    border-color: var(--yellow);
+    box-shadow: 0 0 30px rgba(66,232,255,.35);
+    background: linear-gradient(145deg, #1769a9, #092c62);
+}
+.menu-card:active { transform: scale(.97); }
+.menu-card .number {
+    font-size: 37px;
+    font-weight: 1000;
+    color: var(--yellow);
+    text-shadow: 0 0 15px rgba(255,220,112,.3);
+}
+.menu-card .name {
+    font-size: 17px;
+    font-weight: 900;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+.menu-card .icon {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+.menu-card .arrow {
+    position: absolute;
+    right: 16px;
+    top: 15px;
+    font-size: 21px;
+    color: var(--cyan);
+    transition: .3s;
+}
+.menu-card:hover .arrow {
+    transform: translateX(5px);
+    color: var(--yellow);
+}
+.menu-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 48%;
+    width: 100%;
+    justify-self: center;
+}
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 14px 28px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: linear-gradient(135deg, #ffdc70, #ffae35);
+    color: #10264b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(255,220,112,.25);
+    transition: .3s ease;
+}
+.back-button:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #fff0a8, #ffc04f);
+    box-shadow: 0 0 25px rgba(255,220,112,.5);
+}
+.back-button:active { transform: scale(.96); }
+.back-button .back-icon { font-size: 20px; }
+.encouragement {
+    margin-top: 30px;
+    padding: 17px 15px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #e1f7ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.encouragement strong {
+    color: var(--yellow);
+    font-size: 16px;
+}
+.footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    color: #b9dff0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+.footer strong { color: var(--yellow); }
+
+@media (max-width: 480px) {
+    body { padding: 30px 14px; }
+    .menu-grid { gap: 11px; }
+    .menu-card {
+        min-height: 125px;
+        padding: 17px 8px;
+        border-radius: 17px;
+    }
+    .menu-card .number { font-size: 31px; }
+    .menu-card .name { font-size: 13px; }
+    .menu-card .icon { font-size: 22px; }
+    .school { font-size: 12px; letter-spacing: 2px; }
+    .menu-card:last-child { max-width: 100%; }
+    .motivation { font-size: 12px; }
+    .back-button { width: 100%; max-width: 300px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="school">UPT SDN 160 GRESIK</div>
+
+    <div class="code-icon">💻⌨️</div>
+
+    <h1 class="title">SAS</h1>
+
+    <div class="subtitle">KODING</div>
+
+    <p class="description">
+        SUMATIF AKHIR SEMESTER
+        <br>
+        🧠 Berpikir Logis, Berkreasi, dan Pecahkan Masalah!
+        <br>
+        Pilih misi koding yang ingin kamu selesaikan!
+    </p>
+
+    <div class="motivation">
+        🚀 SIAP MENJADI PENCIPTA TEKNOLOGI?
+    </div>
+
+    <div class="menu-title">
+        ✦ PILIH MISI LATIHANMU ✦
+    </div>
+
+    <div class="menu-grid">
+
+        <!-- Ganti alamat href jika lokasi file latihan berbeda -->
+        <a href="../koding/SAS/latihan1.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="icon">🧩</div>
+            <div class="number">01</div>
+            <div class="name">LATIHAN 1</div>
+        </a>
+
+        <a href="../koding/SAS/latihan2.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="icon">🔍</div>
+            <div class="number">02</div>
+            <div class="name">LATIHAN 2</div>
+        </a>
+
+        <a href="../koding/SAS/latihan3.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="icon">⚙️</div>
+            <div class="number">03</div>
+            <div class="name">LATIHAN 3</div>
+        </a>
+
+        <a href="../koding/SAS/latihan4.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="icon">💡</div>
+            <div class="number">04</div>
+            <div class="name">LATIHAN 4</div>
+        </a>
+
+        <a href="../koding/SAS/latihan5.html" class="menu-card">
+            <span class="arrow">➜</span>
+            <div class="icon">🚀</div>
+            <div class="number">05</div>
+            <div class="name">LATIHAN 5</div>
+        </a>
+
+    </div>
+
+    <!-- Tombol kembali ke halaman menu SAS -->
+    <a href="sas1.html" class="back-button">
+        <span class="back-icon">⬅</span>
+        KEMBALI KE MENU SAS
+    </a>
+
+    <div class="encouragement">
+        <strong>🌟 KAMU PASTI BISA! 🌟</strong>
+        <br>
+        Koding bukan sekadar menulis perintah.
+        Belajarlah menyusun langkah, mengenali pola, dan memecahkan masalah.
+        <br>
+        Terus mencoba, berpikir kreatif, dan ciptakan solusi hebat! 💪
+    </div>
+
+    <div class="footer">
+        <strong>BERPIKIR CERDAS, BERKARYA DENGAN KODING! 🚀</strong>
+        <br><br>
+        © 2026 UPT SDN 160 GRESIK
+        <br>
+        LATIHAN SOAL SAS KODING
+    </div>
+
+</div>
+</body>
+</html>

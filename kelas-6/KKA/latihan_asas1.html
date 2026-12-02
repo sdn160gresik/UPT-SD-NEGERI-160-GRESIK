@@ -1,95 +1,903 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06142e">
-  <title>Materi Pembelajaran | UPT SDN 160 Gresik</title>
+
+  <title>Menu Latihan ASAS 1 | UPT SDN 160 Gresik</title>
+
   <link rel="stylesheet" href="css/style.css">
+
   <style>
+    /* =====================================
+       PENGATURAN DASAR
+    ===================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    /* =====================================
+       TOMBOL KEMBALI
+    ===================================== */
     .back-to-class {
       position: fixed;
       top: 18px;
       left: 20px;
       z-index: 1000;
+
       display: inline-flex;
       align-items: center;
       gap: 9px;
+
       padding: 11px 16px;
+
       border: 1px solid rgba(91, 215, 255, .9);
       border-radius: 12px;
+
       color: #eafaff;
-      background: linear-gradient(135deg, rgba(7, 48, 105, .96), rgba(5, 20, 49, .96));
-      box-shadow: 0 0 12px rgba(0, 194, 255, .45), inset 0 0 12px rgba(0, 194, 255, .12);
+
+      background: linear-gradient(
+        135deg,
+        rgba(7, 48, 105, .96),
+        rgba(5, 20, 49, .96)
+      );
+
+      box-shadow:
+        0 0 12px rgba(0, 194, 255, .45),
+        inset 0 0 12px rgba(0, 194, 255, .12);
+
       font: 700 11px 'Orbitron', 'Exo 2', Arial, sans-serif;
       letter-spacing: .7px;
+
       text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+
+      transition: .25s ease;
     }
-    .back-to-class:hover, .back-to-class:focus-visible {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(0, 105, 170, .98), rgba(7, 42, 91, .98));
+
+    .back-to-class:hover,
+    .back-to-class:focus-visible {
+      transform: translateY(-3px);
+
+      background: linear-gradient(
+        135deg,
+        rgba(0, 105, 170, .98),
+        rgba(7, 42, 91, .98)
+      );
+
       box-shadow: 0 0 22px rgba(0, 210, 255, .75);
+
       outline: 2px solid rgba(120, 235, 255, .65);
       outline-offset: 3px;
     }
-    .back-to-class .back-arrow { font-size: 19px; line-height: 1; }
+
+    .back-arrow {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* =====================================
+       HEADER
+    ===================================== */
+    .school-header {
+      position: relative;
+      padding-top: 65px;
+      text-align: center;
+    }
+
+    .school-mark {
+      margin-bottom: 22px;
+      color: #69ddff;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px rgba(0, 194, 255, .7);
+    }
+
+    .heading-frame {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .eyebrow {
+      color: #64dfff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .heading-frame h1 {
+      margin: 12px 0;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow:
+        0 0 12px rgba(0, 183, 255, .7),
+        0 0 30px rgba(0, 183, 255, .35);
+    }
+
+    .subtitle {
+      color: #b9d9ef;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* =====================================
+       INFORMASI LATIHAN
+    ===================================== */
+    .intro-panel {
+      max-width: 850px;
+      margin: 12px auto 35px;
+      padding: 18px 24px;
+
+      border: 1px solid rgba(82, 205, 255, .3);
+      border-radius: 16px;
+
+      background: rgba(8, 38, 78, .55);
+
+      box-shadow:
+        0 0 20px rgba(0, 177, 255, .10),
+        inset 0 0 20px rgba(0, 177, 255, .04);
+
+      text-align: center;
+    }
+
+    .intro-panel h2 {
+      color: #70e1ff;
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+
+    .intro-panel p {
+      color: #d3e8fa;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* =====================================
+       LABEL BAGIAN
+    ===================================== */
+    .section-label {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+
+      margin-bottom: 25px;
+
+      color: #7cddff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .section-label span {
+      width: 55px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #55dfff
+      );
+    }
+
+    .section-label span:last-child {
+      transform: rotate(180deg);
+    }
+
+    /* =====================================
+       GRID LATIHAN
+    ===================================== */
+    .main-content {
+      width: min(1150px, 92%);
+      margin: auto;
+      padding: 20px 0 45px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 23px;
+    }
+
+    /* =====================================
+       KARTU LATIHAN
+    ===================================== */
+    .practice-card {
+      position: relative;
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+
+      min-height: 330px;
+      padding: 21px;
+
+      border: 1px solid rgba(116, 207, 255, .35);
+      border-radius: 19px;
+
+      color: white;
+      text-decoration: none;
+
+      background: linear-gradient(
+        145deg,
+        rgba(12, 43, 85, .98),
+        rgba(5, 17, 43, .98)
+      );
+
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, .25),
+        inset 0 0 20px rgba(255, 255, 255, .025);
+
+      transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .practice-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -80px;
+
+      width: 190px;
+      height: 190px;
+
+      border-radius: 50%;
+      background: var(--glow);
+      filter: blur(65px);
+      opacity: .35;
+      transition: .3s ease;
+    }
+
+    .practice-card:hover {
+      transform: translateY(-9px);
+      border-color: var(--accent);
+
+      box-shadow:
+        0 12px 35px var(--shadow),
+        0 0 18px var(--shadow);
+    }
+
+    .practice-card:hover::before {
+      opacity: .75;
+    }
+
+    .practice-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .blue {
+      --accent: #4fd8ff;
+      --glow: #009dff;
+      --shadow: rgba(0, 174, 255, .25);
+    }
+
+    .purple {
+      --accent: #c19aff;
+      --glow: #913dff;
+      --shadow: rgba(150, 85, 255, .25);
+    }
+
+    .green {
+      --accent: #63f4b2;
+      --glow: #00d68a;
+      --shadow: rgba(0, 220, 140, .25);
+    }
+
+    .orange {
+      --accent: #ffc16d;
+      --glow: #ff8c20;
+      --shadow: rgba(255, 143, 32, .25);
+    }
+
+    .pink {
+      --accent: #ff91cf;
+      --glow: #f52c9d;
+      --shadow: rgba(255, 45, 160, .25);
+    }
+
+    /* =====================================
+       BAGIAN ATAS KARTU
+    ===================================== */
+    .card-top {
+      position: relative;
+      z-index: 1;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .practice-number {
+      color: var(--accent);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+
+      border-radius: 50%;
+      background: var(--accent);
+
+      box-shadow: 0 0 13px var(--accent);
+    }
+
+    /* =====================================
+       ILUSTRASI KARTU
+    ===================================== */
+    .card-art {
+      position: relative;
+      z-index: 1;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      height: 115px;
+      margin: 12px 0;
+    }
+
+    .art-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 86px;
+      height: 86px;
+
+      border: 1px solid var(--accent);
+      border-radius: 23px;
+
+      color: var(--accent);
+      background: rgba(255, 255, 255, .045);
+
+      font-size: 43px;
+
+      box-shadow:
+        0 0 25px var(--shadow),
+        inset 0 0 15px var(--shadow);
+
+      transform: rotate(-5deg);
+      transition: .3s ease;
+    }
+
+    .practice-card:hover .art-icon {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .art-decoration {
+      position: absolute;
+      color: var(--accent);
+      font-size: 24px;
+      opacity: .8;
+    }
+
+    .dec-left {
+      left: 25%;
+      top: 10px;
+    }
+
+    .dec-right {
+      right: 25%;
+      bottom: 10px;
+    }
+
+    /* =====================================
+       ISI KARTU
+    ===================================== */
+    .card-copy {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    .card-copy h2 {
+      margin: 0 0 7px;
+
+      color: var(--accent);
+
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .card-copy h3 {
+      margin: 0 0 10px;
+
+      color: #ffffff;
+
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .card-copy p {
+      margin: 0;
+
+      color: #b9d0e7;
+
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* =====================================
+       TOMBOL AKSI
+    ===================================== */
+    .card-action {
+      position: relative;
+      z-index: 1;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      margin-top: 22px;
+      padding-top: 13px;
+
+      border-top: 1px solid rgba(255, 255, 255, .12);
+
+      color: var(--accent);
+
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .card-action b {
+      font-size: 19px;
+      transition: transform .25s ease;
+    }
+
+    .practice-card:hover .card-action b {
+      transform: translate(4px, -3px);
+    }
+
+    /* =====================================
+       CATATAN BELAJAR
+    ===================================== */
+    .learning-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      max-width: 800px;
+      margin: 35px auto 0;
+      padding: 17px 22px;
+
+      border: 1px solid rgba(100, 215, 255, .25);
+      border-radius: 14px;
+
+      color: #cce9ff;
+      background: rgba(8, 39, 77, .45);
+
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .note-icon {
+      color: #76e6ff;
+      font-size: 24px;
+    }
+
+    /* =====================================
+       FOOTER
+    ===================================== */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 35px;
+
+      padding: 24px 15px;
+
+      border-top: 1px solid rgba(91, 200, 255, .15);
+
+      color: #8fb6d5;
+
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+
+    /* =====================================
+       ANIMASI
+    ===================================== */
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .art-icon {
+      animation: floating 4s ease-in-out infinite;
+    }
+
+    /* =====================================
+       RESPONSIVE TABLET
+    ===================================== */
+    @media (max-width: 900px) {
+      .practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* =====================================
+       RESPONSIVE HP
+    ===================================== */
     @media (max-width: 600px) {
       .back-to-class {
         position: relative;
         top: auto;
         left: auto;
-        margin: 0 auto 13px;
+        margin: 0 auto 15px;
         width: fit-content;
         font-size: 10px;
       }
-      .school-header { display: flex; flex-direction: column; align-items: center; }
+
+      .school-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+      }
+
+      .school-mark {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .heading-frame {
+        padding: 12px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+
+      .intro-panel {
+        margin: 5px auto 28px;
+        padding: 15px;
+      }
+
+      .intro-panel h2 {
+        font-size: 16px;
+      }
+
+      .intro-panel p {
+        font-size: 12px;
+      }
+
+      .main-content {
+        width: 90%;
+      }
+
+      .practice-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .practice-card {
+        min-height: 300px;
+      }
+
+      .card-art {
+        height: 100px;
+      }
+
+      .learning-note {
+        font-size: 11px;
+        padding: 14px;
+      }
+
+      .site-footer {
+        font-size: 9px;
+      }
+    }
+
+    /* =====================================
+       PENGURANGAN ANIMASI
+    ===================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
-
 </head>
+
 <body class="home-page">
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="school-header">    <a class="back-to-class" href="koding.html" aria-label="Kembali"><span class="back-arrow">←</span> KEMBALI</a>
-    <div class="school-mark">✦ <span>UPT SDN 160 GRESIK</span> ✦</div>
-    <div class="heading-frame">
-      <p class="eyebrow">SELAMAT DATANG DI RUANG BELAJAR DIGITAL</p>
-      <h1>MATERI PEMBELAJARAN</h1>
-      <p class="subtitle">Jelajahi pengetahuan, temukan ide, dan ciptakan masa depan!</p>
+
+  <!-- LATAR BELAKANG -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- HEADER SEKOLAH -->
+  <header class="school-header">
+
+    <a
+      class="back-to-class"
+      href="koding.html"
+      aria-label="Kembali ke menu sebelumnya"
+    >
+      <span class="back-arrow">←</span>
+      KEMBALI
+    </a>
+
+    <div class="school-mark">
+      ✦ <span>UPT SDN 160 GRESIK</span> ✦
     </div>
+
+    <div class="heading-frame">
+
+      <p class="eyebrow">
+        RUANG PETUALANGAN PENGETAHUAN DIGITAL
+      </p>
+
+      <h1>LATIHAN ASAS 1</h1>
+
+      <p class="subtitle">
+        Asah kemampuanmu, uji pengetahuanmu, dan raih prestasi terbaik!
+      </p>
+
+    </div>
+
   </header>
 
+  <!-- KONTEN UTAMA -->
   <main class="main-content">
-    <div class="section-label"><span></span> PILIH BAB PEMBELAJARAN <span></span></div>
-    <section class="chapter-grid" aria-label="Daftar bab pembelajaran">
-      <a class="chapter-card blue" href="bab1.html">
-        <div class="card-top"><span class="chapter-number">01</span><span class="status-dot"></span></div>
-        <div class="card-art art-compute"><span class="art-icon">⌨</span><span class="art-symbol">✦</span></div>
-        <div class="card-copy"><h2>BAB 1</h2><h3>Berpikir<br>Komputasional</h3><p>Belajar berpikir logis dan sistematis.</p></div>
-        <span class="card-action">MULAI BELAJAR <b>↗</b></span>
-      </a>
-      <a class="chapter-card purple" href="bab2.html">
-        <div class="card-top"><span class="chapter-number">02</span><span class="status-dot"></span></div>
-        <div class="card-art art-algorithm"><span class="flow-node">MULAI</span><span class="flow-line"></span><span class="flow-diamond">◇</span><span class="flow-branches"><i></i><i></i></span></div>
-        <div class="card-copy"><h2>BAB 2</h2><h3>Penyelesaian Masalah<br>dengan Algoritma</h3><p>Menyusun langkah untuk memecahkan masalah.</p></div>
-        <span class="card-action">MULAI BELAJAR <b>↗</b></span>
-      </a>
-      <a class="chapter-card green" href="bab3.html">
-        <div class="card-top"><span class="chapter-number">03</span><span class="status-dot"></span></div>
-        <div class="card-art art-code"><span class="code-window"><i></i><i></i><i></i><strong>&lt;/&gt;</strong></span><span class="gear">⚙</span><span class="play">▶</span></div>
-        <div class="card-copy"><h2>BAB 3</h2><h3>Pemrograman<br>Sederhana</h3><p>Mengenal instruksi dan membuat program.</p></div>
-        <span class="card-action">MULAI BELAJAR <b>↗</b></span>
-      </a>
-      <a class="chapter-card orange" href="bab4.html">
-        <div class="card-top"><span class="chapter-number">04</span><span class="status-dot"></span></div>
-        <div class="card-art art-security"><span class="laptop">▱</span><span class="shield">⬟<b>✓</b></span><span class="wifi">)))</span></div>
-        <div class="card-copy"><h2>BAB 4</h2><h3>Keamanan dan Etika<br>Berkreasi Digital</h3><p>Berinternet dengan aman dan bertanggung jawab.</p></div>
-        <span class="card-action">MULAI BELAJAR <b>↗</b></span>
-      </a>
+
+    <!-- INFORMASI -->
+    <section class="intro-panel">
+
+      <h2>✧ SELAMAT DATANG, PARA JUARA! ✧</h2>
+
+      <p>
+        Saatnya menguji kemampuan dan mengembangkan pengetahuan.
+        Pilih salah satu latihan di bawah ini, kerjakan dengan teliti,
+        tetap semangat, dan tunjukkan kemampuan terbaikmu!
+      </p>
+
     </section>
-    <div class="learning-note"><span class="note-icon">✧</span><span>Siap untuk berpetualang? Pilih salah satu bab untuk memulai pembelajaran.</span></div>
+
+    <!-- JUDUL BAGIAN -->
+    <div class="section-label">
+      <span></span>
+      PILIH PAKET LATIHAN
+      <span></span>
+    </div>
+
+    <!-- DAFTAR LATIHAN -->
+    <section
+      class="practice-grid"
+      aria-label="Daftar lima paket latihan ASAS 1"
+    >
+
+      <!-- LATIHAN 1 -->
+      <a
+        class="practice-card blue"
+        href="latihan1.html"
+        aria-label="Mulai Latihan 1"
+      >
+
+        <div class="card-top">
+          <span class="practice-number">01</span>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="card-art">
+          <span class="art-decoration dec-left">✦</span>
+          <span class="art-icon">⌨</span>
+          <span class="art-decoration dec-right">◇</span>
+        </div>
+
+        <div class="card-copy">
+          <h2>PAKET LATIHAN 01</h2>
+          <h3>Latihan 1</h3>
+          <p>
+            Mulai petualangan belajar dengan menguji pemahaman
+            dan kemampuanmu.
+          </p>
+        </div>
+
+        <span class="card-action">
+          MULAI LATIHAN
+          <b>↗</b>
+        </span>
+
+      </a>
+
+      <!-- LATIHAN 2 -->
+      <a
+        class="practice-card purple"
+        href="latihan2.html"
+        aria-label="Mulai Latihan 2"
+      >
+
+        <div class="card-top">
+          <span class="practice-number">02</span>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="card-art">
+          <span class="art-decoration dec-left">✧</span>
+          <span class="art-icon">◎</span>
+          <span class="art-decoration dec-right">✦</span>
+        </div>
+
+        <div class="card-copy">
+          <h2>PAKET LATIHAN 02</h2>
+          <h3>Latihan 2</h3>
+          <p>
+            Terus tingkatkan kemampuan berpikir logis,
+            kreatif, dan sistematis.
+          </p>
+        </div>
+
+        <span class="card-action">
+          MULAI LATIHAN
+          <b>↗</b>
+        </span>
+
+      </a>
+
+      <!-- LATIHAN 3 -->
+      <a
+        class="practice-card green"
+        href="latihan3.html"
+        aria-label="Mulai Latihan 3"
+      >
+
+        <div class="card-top">
+          <span class="practice-number">03</span>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="card-art">
+          <span class="art-decoration dec-left">◇</span>
+          <span class="art-icon">⌘</span>
+          <span class="art-decoration dec-right">✧</span>
+        </div>
+
+        <div class="card-copy">
+          <h2>PAKET LATIHAN 03</h2>
+          <h3>Latihan 3</h3>
+          <p>
+            Tantang dirimu dengan latihan berikutnya.
+            Belajar menjadi lebih menyenangkan!
+          </p>
+        </div>
+
+        <span class="card-action">
+          MULAI LATIHAN
+          <b>↗</b>
+        </span>
+
+      </a>
+
+      <!-- LATIHAN 4 -->
+      <a
+        class="practice-card orange"
+        href="latihan4.html"
+        aria-label="Mulai Latihan 4"
+      >
+
+        <div class="card-top">
+          <span class="practice-number">04</span>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="card-art">
+          <span class="art-decoration dec-left">✦</span>
+          <span class="art-icon">⚙</span>
+          <span class="art-decoration dec-right">◇</span>
+        </div>
+
+        <div class="card-copy">
+          <h2>PAKET LATIHAN 04</h2>
+          <h3>Latihan 4</h3>
+          <p>
+            Perkuat pemahaman dan persiapkan dirimu
+            untuk tantangan yang lebih seru.
+          </p>
+        </div>
+
+        <span class="card-action">
+          MULAI LATIHAN
+          <b>↗</b>
+        </span>
+
+      </a>
+
+      <!-- LATIHAN 5 -->
+      <a
+        class="practice-card pink"
+        href="latihan5.html"
+        aria-label="Mulai Latihan 5"
+      >
+
+        <div class="card-top">
+          <span class="practice-number">05</span>
+          <span class="status-dot"></span>
+        </div>
+
+        <div class="card-art">
+          <span class="art-decoration dec-left">✧</span>
+          <span class="art-icon">🏆</span>
+          <span class="art-decoration dec-right">✦</span>
+        </div>
+
+        <div class="card-copy">
+          <h2>PAKET LATIHAN 05</h2>
+          <h3>Latihan 5</h3>
+          <p>
+            Selesaikan tantangan terakhir dan buktikan
+            kemampuan terbaikmu!
+          </p>
+        </div>
+
+        <span class="card-action">
+          MULAI LATIHAN
+          <b>↗</b>
+        </span>
+
+      </a>
+
+    </section>
+
+    <!-- PESAN MOTIVASI -->
+    <div class="learning-note">
+
+      <span class="note-icon">✧</span>
+
+      <span>
+        Setiap latihan adalah kesempatan untuk menjadi lebih hebat.
+        Tetap semangat, teliti, jujur, dan percaya pada kemampuanmu!
+      </span>
+
+    </div>
+
   </main>
-  <footer class="site-footer"><span>UPT SDN 160 GRESIK</span><span>✦ BELAJAR • BERKARYA • BERPRESTASI ✦</span></footer>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <span>UPT SDN 160 GRESIK</span>
+
+    <span>
+      ✦ BELAJAR • BERKARYA • BERPRESTASI ✦
+    </span>
+
+  </footer>
+
+  <!-- JAVASCRIPT UTAMA -->
   <script src="js/script.js"></script>
+
 </body>
 </html>

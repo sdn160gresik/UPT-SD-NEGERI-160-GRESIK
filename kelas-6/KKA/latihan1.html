@@ -1146,7 +1146,7 @@ footer{
     ↻ MUAT ULANG
    </button>
 
-   <button class="btn secondary" onclick="goHomeMenu()">
+   <button class="btn secondary" onclick="goLatihanAwal()">
     ← KEMBALI
    </button>
 
@@ -1218,6 +1218,7 @@ function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classL
 function popup(icon,title,message,buttons=[]){document.getElementById("modalIcon").textContent=icon;document.getElementById("modalTitle").textContent=title;document.getElementById("modalMessage").textContent=message;const area=document.getElementById("modalActions");area.innerHTML="";buttons.forEach(b=>{const el=document.createElement("button");el.className="btn "+(b.className||"");el.textContent=b.text;el.onclick=()=>{document.getElementById("modal").classList.remove("show");if(b.action)b.action()};area.appendChild(el)});document.getElementById("modal").classList.add("show")}
 function closePopup(){document.getElementById("modal").classList.remove("show")}
 function goHomeMenu(){window.location.href="latihan_asas1.html"}
+function goLatihanAwal(){window.location.href="latihan1.html"}
 function openIdentity(){showScreen("identity")}
 function validateIdentity(){const name=document.getElementById("studentName").value.trim(),number=document.getElementById("studentNumber").value.trim();if(!name||!number){popup("🌟","IDENTITAS BELUM LENGKAP","Lengkapi nama dan nomor absenmu terlebih dahulu, ya!",[{text:"MENGERTI",className:"gold"}]);return}if(!/^\d+$/.test(number)||+number<1||+number>60){popup("🔎","PERIKSA NOMOR ABSEN","Masukkan nomor absen berupa angka 1 sampai 60.",[{text:"MENGERTI",className:"gold"}]);return}student={name,kelas:"VI",absen:+number};popup("🚀","SIAP MEMULAI PETUALANGAN?","Pastikan identitasmu benar. Soal akan diacak setiap kali ujian baru dimulai.",[{text:"PERIKSA LAGI",className:"secondary"},{text:"MULAI UJIAN",className:"gold",action:startExam}])}
 async function api(action,payload={}){if(!API_URL||API_URL.includes("TEMPELKAN_URL"))throw new Error("URL Web App belum dipasang.");const response=await fetch(API_URL,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,payload})});if(!response.ok)throw new Error("Server memberikan status "+response.status);const data=await response.json();if(!data.success)throw new Error(data.message||"Permintaan tidak berhasil.");return data}

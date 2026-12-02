@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06142e">
+<title>ASAS 1 Koding Paket 3 | UPT SDN 160 Gresik</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+:root{--navy:#06142e;--panel:#102448;--panel2:#142d54;--cyan:#39e6ff;--blue:#328cff;--purple:#a77bff;--gold:#ffd66b;--white:#eff8ff;--muted:#a9bedb;--green:#50e5a5;--red:#ff708b}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Poppins,Arial,sans-serif;background:radial-gradient(ellipse at 15% 15%,#163d70 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#31235f 0,transparent 35%),linear-gradient(135deg,#030b1d,#081a39 55%,#101333);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;background-image:linear-gradient(rgba(57,230,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(57,230,255,.18) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:float 9s infinite linear;opacity:.65}
+@keyframes float{from{transform:translateY(105vh) translateX(0)}to{transform:translateY(-10vh) translateX(70px);opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes shineLine{to{left:150%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.app{position:relative;z-index:1;max-width:1150px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 22px;border-bottom:1px solid #39e6ff33}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:66px;height:66px;flex:none;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--cyan);box-shadow:0 0 12px #39e6ff88,0 0 25px #39e6ff44;display:flex;align-items:center;justify-content:center}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-text small{display:block;color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}
+.brand-text strong{display:block;font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:1px}
+.header-tag{font-size:11px;color:var(--gold);border:1px solid #ffd66b66;padding:8px 12px;border-radius:30px;white-space:nowrap}
+.screen{display:none;animation:pop .45s ease}.screen.active{display:block}
+.panel{background:linear-gradient(145deg,#12294cdd,#0a1b38ee);border:1px solid #39e6ff55;border-radius:22px;box-shadow:0 15px 45px #0006,inset 0 0 25px #39e6ff0b;padding:28px;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:-100%;width:60%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:shineLine 6s infinite}
+.hero{text-align:center;padding:45px 25px}
+.hero-icon{font-size:76px;filter:drop-shadow(0 0 20px #39e6ff);animation:pulse 3s infinite}
+.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:11px;font-weight:700}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(27px,6vw,55px);margin:15px 0 8px;background:linear-gradient(90deg,#fff,var(--cyan),#c3a6ff,var(--gold));background-size:200%;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hero h2{font-family:Orbitron,sans-serif;font-size:clamp(13px,3vw,19px);color:var(--gold);letter-spacing:2px}
+.hero p{color:var(--muted);line-height:1.8}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.info{background:linear-gradient(145deg,#10284a,#091a35);border:1px solid #39e6ff66;border-radius:15px;padding:17px 10px;text-align:center;transition:.3s}
+.info:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 22px #39e6ff44}
+.info small{display:block;color:#a9bedb;font-size:11px;margin-bottom:9px;letter-spacing:.5px}
+.info b{display:block;color:var(--cyan);font-size:15px;font-weight:800;font-family:Orbitron,sans-serif}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:25px}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.btn{border:1px solid #39e6ff88;color:white;border-radius:12px;padding:13px 20px;background:linear-gradient(110deg,#087ca7,#3159bd);font-weight:700;font-size:12px;letter-spacing:.5px;transition:.25s;box-shadow:0 5px 20px #168bca33}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #39e6ff77}
+.btn.secondary{background:#172c4b;border-color:#829cbd66}.btn.gold{background:linear-gradient(110deg,#b77918,#e4a52e);color:#1b1730;border:0}.btn.danger{background:linear-gradient(110deg,#9f294e,#d94b72)}.btn.green{background:linear-gradient(110deg,#087e70,#21ad91)}
+.section-title{font-family:Orbitron,sans-serif;font-size:19px;color:var(--cyan);margin:0 0 20px}
+label.field{display:block;font-size:12px;color:#c9dcf3;margin:15px 0 7px}
+input.text-input{width:100%;padding:14px;background:#06152d;border:1px solid #52749e;border-radius:10px;color:white;outline:none}
+input.text-input:focus{border-color:var(--cyan);box-shadow:0 0 12px #39e6ff44}
+.field-note{font-size:11px;color:var(--muted)}
+.top-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#091a35;border:1px solid #39e6ff44;border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;color:var(--cyan);font-size:20px}.stat small{font-size:10px;color:var(--muted)}
+.progress-wrap{height:9px;background:#06152c;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#258bff,#39e6ff,#a77bff);transition:.3s}
+.quiz-layout{display:grid;grid-template-columns:1fr 230px;gap:16px}
+.question-card{min-height:390px}
+.q-label{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px}
+.question{font-size:17px;line-height:1.85;margin:20px 0;white-space:pre-line}
+.question-type{display:inline-block;padding:6px 12px;border-radius:20px;background:#1b4070;color:#7eeaff;font-size:10px;font-weight:700}
+.hint{font-size:12px;color:var(--gold);margin:10px 0}
+.options{display:grid;gap:11px;margin-top:20px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid #49648a;background:#0b1c39;color:white;border-radius:12px;padding:14px;transition:.2s;width:100%}
+.option:hover{border-color:var(--cyan);background:#123057}
+.option.selected{border-color:var(--cyan);background:#12476a;box-shadow:0 0 15px #39e6ff33}
+.option .letter{flex:none;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#203e69;color:var(--cyan);font-weight:800}
+.option.selected .letter{background:var(--cyan);color:#06142e}
+.option-text{font-size:13px;line-height:1.6;padding-top:3px}
+.pgk-option{display:flex;align-items:flex-start;gap:13px;text-align:left;border:1px solid #49648a;background:#0b1c39;color:white;border-radius:12px;padding:15px;width:100%;cursor:pointer;transition:.2s}
+.pgk-option:hover{border-color:var(--cyan);background:#123057}
+.pgk-option.selected{border-color:var(--cyan);background:#12476a;box-shadow:0 0 15px #39e6ff33}
+.pgk-option input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:#39e6ff}
+.pgk-option span{font-size:13px;line-height:1.65}
+.sidebar{padding:18px;background:#091a35;border:1px solid #39e6ff44;border-radius:16px}
+.sidebar h3{font-family:Orbitron,sans-serif;font-size:12px;color:var(--cyan);margin-top:0}
+.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{aspect-ratio:1;border:1px solid #4b6485;background:#102342;color:#d9eaff;border-radius:8px;font-size:11px;font-weight:700}
+.num.current{background:#1686a9;border-color:var(--cyan);box-shadow:0 0 12px #39e6ff66}
+.num.answered{background:#126b59;border-color:var(--green)}
+.legend{font-size:10px;color:var(--muted);line-height:2;margin-top:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.quiz-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.result{text-align:center}.result-score{font-family:Orbitron,sans-serif;font-size:65px;color:var(--gold);text-shadow:0 0 25px #ffd66b77}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.result-item{background:#0a1a35;border:1px solid #39e6ff44;padding:17px;border-radius:13px}
+.result-item b{display:block;font-size:24px;color:var(--cyan)}.result-item small{color:var(--muted);font-size:10px}
+.table-wrap{overflow:auto;margin-top:18px;border:1px solid #39e6ff44;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:850px;font-size:11px}
+th{background:#163b65;color:var(--cyan);padding:13px;text-align:left}
+td{padding:12px;border-bottom:1px solid #ffffff16;color:#e2edfa}
+tr:nth-child(even){background:#ffffff08}.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:#7790b4;font-size:10px}
+.modal{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:18px;background:#020918d9;backdrop-filter:blur(9px)}
+.modal.show{display:flex}
+.modal-box{width:min(440px,100%);text-align:center;padding:30px 25px;background:linear-gradient(145deg,#142e56,#08172f);border:1px solid var(--cyan);border-radius:22px;box-shadow:0 0 40px #39e6ff55,0 20px 70px #0009;animation:pop .3s ease}
+.modal-icon{font-size:48px;margin-bottom:10px}.modal-box h2{font-family:Orbitron,sans-serif;font-size:17px;color:var(--cyan)}
+.modal-box p{font-size:13px;line-height:1.8;color:#d3e3f6}
+.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.loading{display:inline-block;width:17px;height:17px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@media(max-width:760px){.quiz-layout{grid-template-columns:1fr}.sidebar{order:-1}.number-grid{grid-template-columns:repeat(10,1fr)}.question-card{min-height:300px}}
+@media(max-width:480px){.app{padding:12px}.panel{padding:18px}.hero{padding:30px 12px}.info-grid{grid-template-columns:repeat(2,1fr)}.number-grid{grid-template-columns:repeat(6,1fr)}.result-grid{grid-template-columns:1fr 1fr}header{align-items:center}.logo{width:54px;height:54px}.brand{gap:9px}.brand-text small{font-size:9px;letter-spacing:1px}.brand-text strong{font-size:11px}.header-tag{font-size:8px;padding:7px}.question{font-size:15px}.quiz-controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo"><img src="logo.png" alt="Logo resmi UPT SDN 160 Gresik"></div>
+ <div class="brand-text"><small>UPT SDN 160 GRESIK</small><strong>CYBER LEARNING</strong></div></div>
+ <div class="header-tag">✦ ASAS 1 · KELAS VI</div>
+</header>
+
+<section id="home" class="screen active">
+ <div class="panel hero">
+  <div class="hero-icon">🛸</div><div class="eyebrow">WELCOME TO THE DIGITAL UNIVERSE</div>
+  <h1>CYBER LEARNING</h1><h2>SUMATIF AKHIR SEMESTER 1</h2>
+  <p>Petualangan pengetahuan dimulai di sini!<br>Tunjukkan kemampuan terbaikmu dan jadilah Penjelajah Digital yang hebat.</p>
+  <div class="info-grid">
+   <div class="info"><small>Jenjang</small><b>KELAS VI</b></div>
+   <div class="info"><small>Mata Pelajaran</small><b>KODING & AI</b></div>
+   <div class="info"><small>Paket Ujian</small><b>PAKET 3</b></div>
+   <div class="info"><small>Jumlah Soal</small><b>30 SOAL</b></div>
+  </div>
+  <div class="actions">
+   <button class="btn gold" onclick="openIdentity()">🚀 MULAI UJIAN</button>
+   <button class="btn" onclick="showScores()">🏆 DATA NILAI SISWA</button>
+   <button class="btn secondary" onclick="goHomeMenu()">⌂ KEMBALI KE MENU UTAMA</button>
+  </div>
+ </div>
+</section>
+
+<section id="identity" class="screen">
+ <div class="panel" style="max-width:650px;margin:35px auto">
+  <div style="text-align:center;font-size:48px">👨‍🚀</div>
+  <h2 class="section-title" style="text-align:center">IDENTITAS PENJELAJAH DIGITAL</h2>
+  <p class="field-note" style="text-align:center">Isi identitas dengan benar sebelum memulai petualangan ujian.</p>
+  <label class="field" for="studentName">NAMA LENGKAP *</label>
+  <input class="text-input" id="studentName" maxlength="100" placeholder="Tuliskan nama lengkapmu">
+  <label class="field">KELAS</label><input class="text-input" value="VI" disabled>
+  <label class="field" for="studentNumber">NOMOR ABSEN *</label>
+  <input class="text-input" id="studentNumber" type="number" min="1" max="60" placeholder="Masukkan nomor absen">
+  <div class="actions">
+   <button class="btn secondary" onclick="showScreen('home')">← KEMBALI</button>
+   <button class="btn gold" onclick="validateIdentity()">MULAI PETUALANGAN 🚀</button>
+  </div>
+ </div>
+</section>
+
+<section id="quiz" class="screen">
+ <div class="top-stats">
+  <div class="stat"><b id="statNumber">1/30</b><small>Nomor soal</small></div>
+  <div class="stat"><b id="statAnswered">0</b><small>Sudah dijawab</small></div>
+  <div class="stat"><b id="statRemaining">30</b><small>Belum dijawab</small></div>
+ </div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="quiz-layout">
+  <div class="panel question-card">
+   <div class="q-label">✦ CYBER CHALLENGE <span id="questionNumber">01</span></div>
+   <div style="margin-top:12px"><span class="question-type" id="questionType">PILIHAN GANDA</span></div>
+   <div class="question" id="questionText"></div>
+   <div class="hint" id="questionHint"></div>
+   <div class="options" id="options"></div>
+   <div class="quiz-controls">
+    <button class="btn secondary" id="prevBtn" onclick="moveQuestion(-1)">← SEBELUMNYA</button>
+    <button class="btn" id="nextBtn" onclick="moveQuestion(1)">SELANJUTNYA →</button>
+   </div>
+  </div>
+  <aside class="sidebar">
+   <h3>🧭 NAVIGASI SOAL</h3><div class="number-grid" id="numberGrid"></div>
+   <div class="legend">
+    <div><span class="dot" style="background:#1686a9"></span>Soal aktif</div>
+    <div><span class="dot" style="background:#126b59"></span>Sudah dijawab</div>
+    <div><span class="dot" style="background:#102342;border:1px solid #829cbd"></span>Belum dijawab</div>
+   </div>
+   <button class="btn danger" style="width:100%;margin-top:20px" onclick="finishPrompt()">SELESAI & KIRIM</button>
+  </aside>
+ </div>
+</section>
+
+<section id="result" class="screen">
+ <div class="panel result">
+  <div style="font-size:65px">🏆</div><div class="eyebrow">MISSION COMPLETED</div>
+  <h2>HASIL PETUALANGAN DIGITAL</h2>
+  <div class="result-score" id="finalScore">0</div>
+  <p id="motivation">Hebat! Kamu telah menyelesaikan ujian.</p>
+  <div id="studentResult" style="color:var(--muted);font-size:12px"></div>
+  <div class="result-grid">
+   <div class="result-item"><b id="correctCount">0</b><small>JAWABAN BENAR</small></div>
+   <div class="result-item"><b id="wrongCount">0</b><small>JAWABAN SALAH</small></div>
+   <div class="result-item"><b>30</b><small>JUMLAH SOAL</small></div>
+  </div>
+  <p style="color:var(--gold);font-size:12px">✨ Terus belajar, terus berkarya, dan jangan pernah berhenti mencoba!</p>
+  <div class="actions">
+   <button class="btn" onclick="showScores()">🏆 LIHAT DATA NILAI</button>
+   <button class="btn secondary" onclick="goHomeMenu()">KEMBALI KE MENU</button>
+  </div>
+ </div>
+</section>
+
+<section id="scores" class="screen">
+ <div class="panel">
+  <h2 class="section-title">🏆 DATA NILAI SISWA</h2>
+  <p class="field-note">ASAS 1 · Koding dan Kecerdasan Artifisial · Kelas VI · Paket 3</p>
+  <div class="actions" style="justify-content:flex-start">
+   <button class="btn green" id="reloadBtn" onclick="showScores()">↻ MUAT ULANG</button>
+   <button class="btn secondary" onclick="goHomeMenu()">← KEMBALI</button>
+  </div>
+  <div id="scoresStatus" class="field-note" style="margin-top:15px"></div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>No.</th><th>Nama Siswa</th><th>Kelas</th><th>Absen</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Waktu Pengerjaan</th></tr></thead>
+   <tbody id="scoresBody"><tr><td colspan="8" class="empty">Belum ada data.</td></tr></tbody>
+  </table></div>
+ </div>
+</section>
+
+<footer>✦ CYBER LEARNING ADVENTURE · UPT SDN 160 GRESIK · 2026/2027 ✦</footer>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box">
+ <div class="modal-icon" id="modalIcon">🚀</div><h2 id="modalTitle">PESAN</h2><p id="modalMessage"></p>
+ <div class="modal-actions" id="modalActions"></div>
+</div></div>
+
+<script>
+/* =========================================================
+   KONFIGURASI APLIKASI
+   Ganti API_URL dengan URL Web App dari Google Apps Script.
+   ========================================================= */
+const API_URL = "https://script.google.com/macros/s/AKfycbz5AlxvO_VAV74WRH6kYslamSzx6qmaYK8MUg8qBSO6fPfXKgBNojBkPZQ2X9p6gTac/exec";
+const TOTAL = 30;
+let questions = [], answers = {}, current = 0, student = {}, submitting = false;
+
+function particles(){
+ const area=document.getElementById("particles");
+ for(let i=0;i<35;i++){
+  const p=document.createElement("span");p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDelay=(-Math.random()*10)+"s";
+  p.style.animationDuration=(6+Math.random()*9)+"s";area.appendChild(p);
+ }
+}
+particles();
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function popup(icon,title,message,buttons=[]){
+ document.getElementById("modalIcon").textContent=icon;
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalMessage").textContent=message;
+ const area=document.getElementById("modalActions");area.innerHTML="";
+ buttons.forEach(b=>{
+  const el=document.createElement("button");el.className="btn "+(b.className||"");
+  el.textContent=b.text;el.onclick=()=>{closePopup();if(b.action)b.action();};
+  area.appendChild(el);
+ });
+ document.getElementById("modal").classList.add("show");
+}
+function closePopup(){document.getElementById("modal").classList.remove("show");}
+function goHomeMenu(){window.location.href="latihan_asas1.html";}
+function openIdentity(){showScreen("identity");}
+
+function validateIdentity(){
+ const name=document.getElementById("studentName").value.trim();
+ const number=document.getElementById("studentNumber").value.trim();
+ if(!name||!number){
+  popup("🌟","IDENTITAS BELUM LENGKAP","Lengkapi nama dan nomor absenmu terlebih dahulu, ya!",[{text:"MENGERTI",className:"gold"}]);return;
+ }
+ if(!/^\d+$/.test(number)||+number<1||+number>60){
+  popup("🔎","PERIKSA NOMOR ABSEN","Masukkan nomor absen berupa angka 1 sampai 60.",[{text:"MENGERTI",className:"gold"}]);return;
+ }
+ student={name,kelas:"VI",absen:+number};
+ popup("🚀","SIAP MEMULAI PETUALANGAN?","Pastikan identitasmu benar. Urutan 30 soal akan diacak setiap kali ujian baru dimulai.",[
+  {text:"PERIKSA LAGI",className:"secondary"},
+  {text:"MULAI UJIAN",className:"gold",action:startExam}
+ ]);
+}
+
+async function api(action,payload={}){
+ if(!API_URL||API_URL.includes("TEMPELKAN_URL"))throw new Error("URL Web App belum dipasang pada variabel API_URL di file HTML.");
+ const response=await fetch(API_URL,{
+  method:"POST",redirect:"follow",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({action,payload})
+ });
+ if(!response.ok)throw new Error("Server memberikan status "+response.status);
+ const data=await response.json();
+ if(!data.success)throw new Error(data.message||"Permintaan tidak berhasil.");
+ return data;
+}
+
+async function startExam(){
+ popup("⏳","MENYIAPKAN UJIAN","Sedang mengambil soal dan mengacak urutan ujian...",[]);
+ try{
+  const result=await api("getQuestions");
+  questions=result.questions||[];
+  if(questions.length!==TOTAL)throw new Error("Jumlah soal dari server bukan 30.");
+  answers={};current=0;closePopup();renderQuestion();showScreen("quiz");
+ }catch(e){
+  popup("📡","KONEKSI BELUM SIAP","Ruang ujian belum dapat dihubungi. Periksa URL Web App, izin akses, atau koneksi internet. "+e.message,[
+   {text:"COBA LAGI",className:"gold",action:startExam},
+   {text:"KEMBALI",className:"secondary",action:()=>showScreen("identity")}
+  ]);
+ }
+}
+
+function renderQuestion(){
+ const q=questions[current];if(!q)return;
+ document.getElementById("statNumber").textContent=(current+1)+"/"+TOTAL;
+ document.getElementById("questionNumber").textContent=String(current+1).padStart(2,"0");
+ document.getElementById("questionType").textContent=q.type==="PGK"?"PILIHAN GANDA KOMPLEKS":"PILIHAN GANDA";
+ document.getElementById("questionText").textContent=q.text;
+ document.getElementById("questionHint").textContent=q.type==="PGK"?"Centang semua pernyataan yang benar. Tidak ada huruf atau nomor pilihan.":"Pilih satu jawaban yang paling tepat.";
+ const area=document.getElementById("options");area.innerHTML="";
+ const selected=answers[q.id]||(q.type==="PGK"?[]:"");
+ if(q.type==="PGK"){
+  q.options.forEach((option,index)=>{
+   const label=document.createElement("label");
+   label.className="pgk-option"+(selected.includes(index)?" selected":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=selected.includes(index);
+   cb.setAttribute("aria-label","Pilih pernyataan");
+   const txt=document.createElement("span");txt.textContent=option;
+   cb.onchange=()=>selectComplex(q.id,index,cb.checked);
+   label.append(cb,txt);area.appendChild(label);
+  });
+ }else{
+  q.options.forEach((option,index)=>{
+   const key=["A","B","C","D"][index];
+   const button=document.createElement("button");
+   button.type="button";button.className="option"+(selected===key?" selected":"");
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=key;
+   const txt=document.createElement("span");txt.className="option-text";txt.textContent=option;
+   button.append(letter,txt);button.onclick=()=>selectAnswer(q.id,key);area.appendChild(button);
+  });
+ }
+ document.getElementById("prevBtn").disabled=current===0;
+ document.getElementById("nextBtn").textContent=current===TOTAL-1?"SOAL TERAKHIR":"SELANJUTNYA →";
+ updateNavigation();
+}
+function selectAnswer(id,key){answers[id]=key;renderQuestion();}
+function selectComplex(id,index,checked){
+ const set=new Set(answers[id]||[]);
+ checked?set.add(index):set.delete(index);
+ answers[id]=[...set].sort((a,b)=>a-b);renderQuestion();
+}
+function moveQuestion(step){current=Math.max(0,Math.min(TOTAL-1,current+step));renderQuestion();}
+function isAnswered(q){
+ const a=answers[q.id];return Array.isArray(a)?a.length>0:!!a;
+}
+function updateNavigation(){
+ const count=questions.filter(isAnswered).length;
+ document.getElementById("statAnswered").textContent=count;
+ document.getElementById("statRemaining").textContent=TOTAL-count;
+ document.getElementById("progress").style.width=(count/TOTAL*100)+"%";
+ const grid=document.getElementById("numberGrid");grid.innerHTML="";
+ questions.forEach((q,i)=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="num"+(i===current?" current":"")+(isAnswered(q)?" answered":"");
+  b.textContent=i+1;b.onclick=()=>{current=i;renderQuestion();};grid.appendChild(b);
+ });
+}
+function finishPrompt(){
+ const missing=questions.filter(q=>!isAnswered(q)).length;
+ if(missing){
+  popup("💡","MASIH ADA SOAL KOSONG","Masih ada "+missing+" soal yang belum dijawab. Periksa kembali atau tetap akhiri ujian.",[
+   {text:"PERIKSA SOAL",className:"secondary",action:()=>{
+    const i=questions.findIndex(q=>!isAnswered(q));if(i>=0){current=i;renderQuestion();}
+   }},
+   {text:"TETAP AKHIRI",className:"gold",action:confirmFinish}
+  ]);
+ }else confirmFinish();
+}
+function confirmFinish(){
+ popup("🏁","AKHIRI PETUALANGAN?","Setelah dikirim, jawaban tidak dapat diubah. Yakin ingin mengirim?",[
+  {text:"KEMBALI MENGERJAKAN",className:"secondary"},
+  {text:"YA, KIRIM JAWABAN",className:"gold",action:submitExam}
+ ]);
+}
+async function submitExam(){
+ if(submitting)return;submitting=true;
+ popup("📡","MENGIRIM JAWABAN","Sistem sedang memeriksa jawabanmu...",[]);
+ try{
+  const result=await api("submitResult",{student,answers});
+  if(!result.result)throw new Error("Data hasil tidak diterima.");
+  showResult(result.result);
+ }catch(e){
+  popup("⚠️","PENGIRIMAN BELUM BERHASIL","Jawaban belum dapat disimpan. Jangan tutup halaman ini. "+e.message,[
+   {text:"COBA KIRIM LAGI",className:"gold",action:submitExam}
+  ]);
+ }finally{submitting=false;}
+}
+function showResult(r){
+ closePopup();
+ document.getElementById("finalScore").textContent=Number(r.nilai).toFixed(2);
+ document.getElementById("correctCount").textContent=r.benar;
+ document.getElementById("wrongCount").textContent=r.salah;
+ document.getElementById("studentResult").textContent=student.name+" · Kelas "+student.kelas+" · Absen "+student.absen;
+ let msg="Terus berlatih. Setiap usaha adalah langkah menuju keberhasilan!";
+ if(r.nilai>=90)msg="LUAR BIASA! 🌟 Kamu adalah Penjelajah Digital yang hebat!";
+ else if(r.nilai>=80)msg="HEBAT SEKALI! 🚀 Terus pertahankan semangat belajarmu!";
+ else if(r.nilai>=70)msg="BAGUS! 💫 Terus tingkatkan kemampuanmu!";
+ else if(r.nilai>=60)msg="TETAP SEMANGAT! 🌈 Terus belajar dan jangan takut mencoba!";
+ document.getElementById("motivation").textContent=msg;
+ showScreen("result");
+ popup("🎉","UJIAN BERHASIL DIKIRIM","Jawabanmu telah diperiksa dan hasilnya berhasil disimpan. Selamat menyelesaikan misi digital!",[{text:"LIHAT HASIL",className:"gold"}]);
+}
+async function showScores(){
+ showScreen("scores");
+ const body=document.getElementById("scoresBody"),status=document.getElementById("scoresStatus"),btn=document.getElementById("reloadBtn");
+ body.innerHTML='<tr><td colspan="8" class="empty"><span class="loading"></span> Memuat data nilai...</td></tr>';
+ status.textContent="Menghubungkan ke database sekolah...";btn.disabled=true;
+ try{
+  const result=await api("getScores"),rows=result.scores||[];body.innerHTML="";
+  if(!rows.length)body.innerHTML='<tr><td colspan="8" class="empty">Belum ada data nilai siswa.</td></tr>';
+  else rows.forEach((r,i)=>{
+   const tr=document.createElement("tr");
+   [i+1,r.nama,r.kelas,r.absen,r.benar,r.salah,Number(r.nilai).toFixed(2),r.waktu].forEach(v=>{
+    const td=document.createElement("td");td.textContent=v??"-";tr.appendChild(td);
+   });
+   body.appendChild(tr);
+  });
+  status.textContent="Berhasil memuat "+rows.length+" data nilai.";
+ }catch(e){
+  body.innerHTML='<tr><td colspan="8" class="empty">Data belum dapat dimuat.</td></tr>';
+  status.textContent="Koneksi bermasalah: "+e.message;
+  popup("📡","DATA BELUM DAPAT DIMUAT","Periksa koneksi internet dan konfigurasi Web App. "+e.message,[{text:"MENGERTI",className:"gold"}]);
+ }finally{btn.disabled=false;}
+}
+</script>
+</body>
+</html>

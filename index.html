@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
   <title>UPT SD Negeri 160 Gresik - Sekolah Ceria</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet"/>
+
   <style>
+    /* RESPONSIVE MOBILE */
     @media only screen and (max-width: 768px) {
       nav img {
         position: static !important;
@@ -13,6 +18,7 @@
         margin-right: 0.5rem;
         display: block;
       }
+
       nav {
         flex-direction: column;
         align-items: center;
@@ -20,18 +26,28 @@
         flex-wrap: wrap;
         gap: 0.5rem !important;
       }
+
       nav a {
         font-size: 0.9rem;
         padding: 0.4rem 0.6rem !important;
+        margin: 0.2rem !important;
       }
+
       .hero h1 {
         font-size: 1.6rem !important;
       }
+
       .hero p {
         font-size: 1.1rem !important;
       }
+
+      .menu-kanan {
+        justify-content: center !important;
+        margin-left: 0 !important;
+      }
     }
 
+    /* DASAR HALAMAN */
     html, body {
       height: 100%;
       margin: 0;
@@ -39,6 +55,7 @@
       color: #333;
     }
 
+    /* BACKGROUND */
     .background-wrapper {
       min-height: 100%;
       background: url('https://i.imgur.com/eXow26u.jpeg') no-repeat center center;
@@ -48,6 +65,7 @@
       background-attachment: fixed;
     }
 
+    /* NAVIGASI */
     nav a {
       margin: 0 1rem;
       color: white;
@@ -55,6 +73,23 @@
       font-weight: bold;
     }
 
+    /* MENU ADMIN */
+    .nav-admin {
+      background: #ff9800 !important;
+      color: white !important;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .nav-admin:hover {
+      background: #f57c00 !important;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
     .hero {
       padding-top: 2rem;
       padding-bottom: 2rem;
@@ -62,6 +97,7 @@
       color: #fff;
     }
 
+    /* SECTION */
     section {
       padding: 3rem 2rem;
       margin: 2rem;
@@ -73,6 +109,7 @@
       color: #0288d1;
     }
 
+    /* CARD */
     .card {
       background: white;
       padding: 1.5rem;
@@ -86,6 +123,7 @@
       transform: scale(1.05);
     }
 
+    /* KELAS */
     .kelas-container {
       padding: 2rem;
       text-align: center;
@@ -106,52 +144,177 @@
     .kelas-button:hover {
       background-color: #0277bd;
     }
-    
+
   </style>
 </head>
+
 <body>
+
   <div class="background-wrapper">
-    <nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 1rem;">
-      <!-- Logo di kiri -->
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <img src="https://i.imgur.com/sxm7RR1.png" alt="Logo Gresik" style="height: 55px;">
-        <img src="https://i.imgur.com/tGA5UBc.png" alt="Logo Tut Wuri" style="height: 62px;">
-        <img src="https://i.imgur.com/oWB8vKW.png" alt="Logo Sekolah" style="height: 55px;">
+
+    <!-- NAVIGASI UTAMA -->
+    <nav style="
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+    ">
+
+      <!-- LOGO DI KIRI -->
+      <div style="
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      ">
+
+        <img
+          src="https://i.imgur.com/sxm7RR1.png"
+          alt="Logo Gresik"
+          style="height: 55px;"
+        >
+
+        <img
+          src="https://i.imgur.com/tGA5UBc.png"
+          alt="Logo Tut Wuri"
+          style="height: 62px;"
+        >
+
+        <img
+          src="https://i.imgur.com/oWB8vKW.png"
+          alt="Logo Sekolah"
+          style="height: 55px;"
+        >
+
       </div>
 
-      <!-- Menu di kanan -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-left: auto;">
-        <a href="#" style="background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 6px; color: #0288d1;">Beranda</a>
-        <a href="data_siswa/program.html" style="background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 6px; color: #0288d1;">Program</a>
-        <a href="galeri-depan.html" style="background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 6px; color: #0288d1;">Galeri</a>
-        <a href="kelas-5/kelas.html" style="background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 6px; color: #0288d1;">Kelas</a>
-        
-        <a href="pengumuman/pengumuman.html" style="background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 6px; color: #0288d1;">Pengumuman</a>
+      <!-- MENU DI KANAN -->
+      <div class="menu-kanan" style="
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: auto;
+      ">
+
+        <!-- BERANDA -->
+        <a
+          href="#"
+          style="
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #0288d1;
+          "
+        >
+          Beranda
+        </a>
+
+        <!-- PROGRAM -->
+        <a
+          href="data_siswa/program.html"
+          style="
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #0288d1;
+          "
+        >
+          Program
+        </a>
+
+        <!-- GALERI -->
+        <a
+          href="galeri-depan.html"
+          style="
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #0288d1;
+          "
+        >
+          Galeri
+        </a>
+
+        <!-- KELAS -->
+        <a
+          href="kelas-5/kelas.html"
+          style="
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #0288d1;
+          "
+        >
+          Kelas
+        </a>
+
+        <!-- PENGUMUMAN -->
+        <a
+          href="pengumuman/pengumuman.html"
+          style="
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #0288d1;
+          "
+        >
+          Pengumuman
+        </a>
+
+        <!-- ADMIN -->
+        <a
+          href="admin/index.html"
+          class="nav-admin"
+        >
+          🔐 Admin
+        </a>
+
       </div>
     </nav>
 
+    <!-- BAGIAN HERO -->
     <section class="hero" style="margin-top: -40px;">
-      <h1 style="font-size: 2rem;">Selamat Datang di UPT SD Negeri 160 Gresik</h1>
-      <p style="font-size: 1.4rem;">Tempat Tumbuhnya Anak Hebat dan Bahagia!</p>
+
+      <h1 style="font-size: 2rem;">
+        Selamat Datang di UPT SD Negeri 160 Gresik
+      </h1>
+
+      <p style="font-size: 1.4rem;">
+        Tempat Tumbuhnya Anak Hebat dan Bahagia!
+      </p>
+
     </section>
+
   </div>
 
-  <!-- Audio klik -->
-  <audio id="click-sound" src="suara/blub.mp3" preload="auto"></audio>
+  <!-- AUDIO KLIK -->
+  <audio
+    id="click-sound"
+    src="suara/blub.mp3"
+    preload="auto"
+  ></audio>
 
+  <!-- JAVASCRIPT -->
   <script>
+
     const clickSound = document.getElementById("click-sound");
 
     function playClickSound() {
-      clickSound.currentTime = 0; // reset biar bisa diputar cepat berulang
-      clickSound.play();
+      clickSound.currentTime = 0;
+
+      clickSound.play().catch(function(error) {
+        console.log("Audio tidak dapat diputar:", error);
+      });
     }
 
-    // Tambahkan ke semua link dan tombol
+    // AUDIO UNTUK SEMUA LINK DAN TOMBOL
     document.querySelectorAll("a, button, .kelas-button").forEach(el => {
       el.addEventListener("click", playClickSound);
     });
+
   </script>
+
 </body>
 </html>
-

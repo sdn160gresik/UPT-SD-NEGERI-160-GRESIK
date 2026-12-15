@@ -1,1 +1,507 @@
-ad05n
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Admin | UPT SDN 160 Gresik</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #087bc1;
+  --dark: #07518c;
+  --cyan: #21c6d8;
+  --orange: #ff9c32;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#0879bd,#16b9cf,#75dce5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* BACKGROUND DEKORASI */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  pointer-events: none;
+}
+
+.circle1 {
+  width: 350px;
+  height: 350px;
+  top: -120px;
+  left: -100px;
+}
+
+.circle2 {
+  width: 450px;
+  height: 450px;
+  bottom: -220px;
+  right: -100px;
+}
+
+.circle3 {
+  width: 120px;
+  height: 120px;
+  top: 15%;
+  right: 12%;
+}
+
+/* DEKORASI */
+.decoration {
+  position: fixed;
+  font-size: 35px;
+  opacity: .3;
+  animation: float 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.d1 { top: 15%; left: 10%; }
+.d2 { bottom: 18%; left: 12%; animation-delay: 1s; }
+.d3 { top: 18%; right: 12%; animation-delay: 2s; }
+.d4 { bottom: 15%; right: 12%; animation-delay: 3s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* CONTAINER */
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 2;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOGO */
+.logo-area {
+  text-align: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.logo-area img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  background: white;
+  padding: 7px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.logo-area h1 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 12px;
+  letter-spacing: .4px;
+}
+
+.logo-area p {
+  font-size: 12px;
+  opacity: .9;
+  margin-top: 4px;
+}
+
+/* LOGIN CARD */
+.login-card {
+  background: rgba(255,255,255,.96);
+  border-radius: 25px;
+  padding: 35px 32px;
+  box-shadow: 0 20px 55px rgba(0,45,85,.22);
+  border: 1px solid rgba(255,255,255,.7);
+}
+
+.card-icon {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#087bc1,#23c5d7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  box-shadow: 0 8px 20px rgba(8,123,193,.25);
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #07518c;
+  font-size: 23px;
+  margin-top: 18px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #8293a5;
+  font-size: 12px;
+  margin: 7px 0 28px;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #38556d;
+  margin-bottom: 8px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e1eaf1;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f8fbfd;
+  transition: .3s;
+}
+
+.input-box:focus-within {
+  border-color: #16a9d0;
+  box-shadow: 0 0 0 4px rgba(22,169,208,.1);
+  background: white;
+}
+
+.input-box span {
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.input-box input {
+  width: 100%;
+  height: 49px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #234;
+  min-width: 0;
+}
+
+.toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  padding: 5px;
+}
+
+/* BUTTON */
+.login-button {
+  width: 100%;
+  height: 51px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#087bc1,#20bfd0);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 7px 18px rgba(8,123,193,.25);
+  transition: .3s;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(8,123,193,.3);
+}
+
+.login-button:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+/* MESSAGE */
+.message {
+  display: none;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 11px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.message.error {
+  display: block;
+  color: #c62828;
+  background: #ffebee;
+}
+
+.message.success {
+  display: block;
+  color: #187d49;
+  background: #e7f8ef;
+}
+
+.security {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 10px;
+  color: #91a0ac;
+}
+
+.footer {
+  text-align: center;
+  color: white;
+  font-size: 10px;
+  margin-top: 22px;
+  line-height: 1.8;
+  opacity: .9;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media(max-width:480px) {
+  body { padding: 18px; }
+  .login-card { padding: 28px 22px; }
+  .logo-area h1 { font-size: 18px; }
+  .decoration { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
+<div class="bg-circle circle3"></div>
+
+<div class="decoration d1">⭐</div>
+<div class="decoration d2">📚</div>
+<div class="decoration d3">✨</div>
+<div class="decoration d4">🎓</div>
+
+<div class="login-wrapper">
+
+  <div class="logo-area">
+    <img src="https://i.imgur.com/oWB8vKW.png"
+         alt="Logo UPT SDN 160 Gresik">
+
+    <h1>UPT SD NEGERI 160 GRESIK</h1>
+    <p>SEKOLAH CERIA · SEKOLAH HEBAT</p>
+  </div>
+
+  <div class="login-card">
+
+    <div class="card-icon">🔐</div>
+
+    <h2>Login Administrator</h2>
+
+    <p class="subtitle">
+      Silakan masuk untuk mengakses administrasi sekolah
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label>USERNAME</label>
+        <div class="input-box">
+          <span>👤</span>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Masukkan username"
+            autocomplete="username"
+            required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <div class="input-box">
+          <span>🔑</span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required>
+
+          <button type="button" class="toggle"
+                  id="togglePassword"
+                  aria-label="Tampilkan password">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="login-button" id="loginButton">
+        MASUK KE ADMIN →
+      </button>
+
+    </form>
+
+    <div class="security">
+      🛡️ Login dilindungi sistem verifikasi administrator
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 UPT SD Negeri 160 Gresik<br>
+    Membangun Generasi Cerdas, Ceria, dan Berkarakter
+
+    <br>
+    <a href="../index.html" class="back-link">
+      ← Kembali ke Halaman Utama
+    </a>
+  </div>
+
+</div>
+
+<!-- IFRAME UNTUK KOMUNIKASI DENGAN GOOGLE APPS SCRIPT -->
+<iframe name="loginFrame" id="loginFrame"
+        style="display:none"></iframe>
+
+<form id="serverForm"
+      method="POST"
+      target="loginFrame"
+      style="display:none">
+
+  <input name="action" value="login">
+  <input name="username" id="serverUsername">
+  <input name="password" id="serverPassword">
+  <input name="nonce" id="serverNonce">
+
+</form>
+
+<script>
+
+// GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT
+const SCRIPT_URL = "MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT";
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+const passwordInput = document.getElementById("password");
+
+document.getElementById("togglePassword")
+.addEventListener("click", function() {
+  const visible = passwordInput.type === "password";
+  passwordInput.type = visible ? "text" : "password";
+  this.textContent = visible ? "🙈" : "👁️";
+  this.setAttribute(
+    "aria-label",
+    visible ? "Sembunyikan password" : "Tampilkan password"
+  );
+});
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+    showMessage("URL Google Apps Script belum diatur.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MEMERIKSA LOGIN...";
+  message.style.display = "none";
+
+  const nonce = crypto.randomUUID();
+
+  document.getElementById("serverUsername").value =
+    document.getElementById("username").value.trim();
+
+  document.getElementById("serverPassword").value =
+    passwordInput.value;
+
+  document.getElementById("serverNonce").value = nonce;
+
+  document.getElementById("serverForm").action = SCRIPT_URL;
+  window.loginNonce = nonce;
+
+  document.getElementById("serverForm").submit();
+});
+
+window.addEventListener("message", function(event) {
+
+  const data = event.data;
+
+  if (!data || data.channel !== "UPT160_ADMIN_LOGIN") return;
+  if (data.nonce !== window.loginNonce) return;
+
+  button.disabled = false;
+  button.textContent = "MASUK KE ADMIN →";
+
+  passwordInput.value = "";
+
+  if (data.success) {
+    showMessage("Login berhasil! Mengalihkan ke dashboard...", "success");
+
+    sessionStorage.setItem("adminToken", data.token);
+    sessionStorage.setItem("adminUsername", data.username);
+
+    setTimeout(function() {
+      window.location.href = "dashboard.html";
+    }, 1000);
+
+  } else {
+    showMessage(data.message || "Username atau password salah.", "error");
+  }
+
+});
+
+</script>
+
+</body>
+</html>

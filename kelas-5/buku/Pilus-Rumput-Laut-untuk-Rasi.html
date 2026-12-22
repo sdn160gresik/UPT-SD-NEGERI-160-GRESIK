@@ -29,6 +29,9 @@ h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.2;margin:9px 0}
 .btn{border:0;border-radius:10px;padding:10px 14px;text-decoration:none;font-weight:750;font-size:.86rem;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:6px}
 .primary{background:var(--teal);color:white}
 .light{background:var(--mint);color:var(--dark)}
+.task-toggle{background:#fff1d8;color:#80500a;border:1px solid #f1d69d}
+.task-toggle[aria-expanded="true"]{background:#80500a;color:#fff;border-color:#80500a}
+.assignment[hidden]{display:none}
 .reader{background:#dce9e6;border:1px solid #c8ded8;border-radius:17px;padding:10px;box-shadow:0 10px 30px #0c4b4510}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:4px 3px 10px}
 .toolbar-title{font-weight:800;color:#315c58;font-size:.9rem}
@@ -43,6 +46,20 @@ h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.2;margin:9px 0}
 #progress-bar{height:100%;width:0;background:#087f78;transition:width .2s}
 .notice{margin-top:13px;background:#fff9e9;border-left:4px solid #f4c45e;border-radius:0 10px 10px 0;padding:11px 13px;color:#725c2d;font-size:.82rem}
 footer{text-align:center;background:#073f3c;color:#ffffffd9;padding:20px;font-size:.82rem}
+
+.assignment{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,25px);box-shadow:0 10px 30px #0c4b4510}
+.assignment-head{text-align:center;margin-bottom:17px}
+.assignment-label{display:inline-block;background:#fff1d8;color:#87540b;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:850;letter-spacing:.04em}
+.assignment h2{font-size:clamp(1.35rem,4vw,1.8rem);color:var(--dark);margin:10px 0 7px}
+.assignment-head p{color:var(--muted);line-height:1.65;margin:0}
+.assignment-instruction{background:#eef9f5;border:1px solid #d4eee5;border-radius:12px;padding:14px 16px;line-height:1.7;font-size:.95rem}
+.assignment-instruction ol{margin:7px 0 0;padding-left:22px}
+.question-list{counter-reset:task;margin:17px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.question-list li{counter-increment:task;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border:1px solid #e3eeeb;border-radius:12px;padding:13px 12px;font-size:1rem;line-height:1.65}
+.question-list li::before{content:counter(task);display:grid;place-items:center;width:30px;height:30px;background:#e2f5ef;color:#086b62;border-radius:9px;font-weight:850}
+.assignment-reminder{margin-top:15px;padding:13px 15px;border-radius:12px;background:#fff8e8;color:#77551c;line-height:1.6;font-size:.95rem}
+@media(max-width:650px){.assignment{padding:15px 12px}.assignment-instruction{font-size:.96rem}.question-list li{font-size:1.02rem;padding:13px 10px;grid-template-columns:31px 1fr}.question-list li::before{width:28px;height:28px}}
+
 @media(max-width:650px){
  header{padding:13px 12px}.brand{font-size:.87rem}.back{font-size:.75rem;padding:7px 9px}
  main{margin-top:14px;padding:0 9px}.intro{grid-template-columns:1fr;padding:15px;gap:13px}
@@ -84,6 +101,7 @@ footer{text-align:center;background:#073f3c;color:#ffffffd9;padding:20px;font-si
       <div class="actions">
         <a class="btn primary" href="Pilus_Rumput_Laut_Untuk_Rasi.pdf" target="_blank" rel="noopener">↗ Buka PDF asli</a>
         <a class="btn light" href="Pilus_Rumput_Laut_Untuk_Rasi.pdf" download>⬇ Unduh PDF</a>
+        <button class="btn task-toggle" id="task-toggle" type="button" aria-expanded="false" aria-controls="reading-task">✏️ Tugas</button>
       </div>
     </div>
   </section>
@@ -108,8 +126,49 @@ footer{text-align:center;background:#073f3c;color:#ffffffd9;padding:20px;font-si
     </div>
   </section>
   <div class="notice"><b>Pesan cerita:</b> Mari menjaga keseimbangan bumi dan menyayangi laut. Sampaikan kepedulian dengan bijak, hormati perasaan orang lain, dan lakukan tindakan nyata untuk lingkungan.</div>
+
+  <section class="assignment" id="reading-task" aria-labelledby="assignment-title" hidden>
+    <div class="assignment-head">
+      <span class="assignment-label">✏️ TUGAS MEMBACA</span>
+      <h2 id="assignment-title">Ayo, Ceritakan Kembali!</h2>
+      <p>Bacalah buku <b>Pilus Rumput Laut untuk Rasi</b> sampai selesai, kemudian kerjakan pertanyaan berikut.</p>
+    </div>
+    <div class="assignment-instruction">
+      <b>Petunjuk pengerjaan</b>
+      <ol>
+        <li>Tulislah jawaban di buku tulismu.</li>
+        <li>Gunakan <b>huruf tegak bersambung</b> dengan rapi dan mudah dibaca.</li>
+        <li>Gunakan bahasamu sendiri untuk menceritakan kembali isi cerita.</li>
+        <li>Periksa kembali jawaban sebelum dikumpulkan.</li>
+      </ol>
+    </div>
+    <ol class="question-list">
+      <li><span>Judul buku yang kamu baca.</span></li>
+      <li><span>Siapa nama pengarangnya?</span></li>
+      <li><span>Berapa jumlah halaman buku tersebut?</span></li>
+      <li><span>Siapa tokoh utama dalam cerita?</span></li>
+      <li><span>Siapa saja tokoh yang ada dalam cerita selain tokoh utama?</span></li>
+      <li><span>Ceritakan kembali isi cerita secara singkat dengan bahasamu sendiri.</span></li>
+      <li><span>Apa pesan moral yang bisa kamu ambil dari cerita tersebut?</span></li>
+    </ol>
+    <div class="assignment-reminder">🌟 <b>Ingat!</b> Kerjakan dengan jujur, teliti, dan tulisan tegak bersambung yang rapi. Selamat mengerjakan!</div>
+  </section>
 </main>
 <footer><b>UPT SD NEGERI 160 GRESIK</b><br>Belajar • Berpetualang • Berkarya</footer>
+
+<script>
+(function(){
+  const button = document.getElementById("task-toggle");
+  const task = document.getElementById("reading-task");
+  button.addEventListener("click", function(){
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+    task.hidden = isOpen;
+    button.textContent = isOpen ? "✏️ Tugas" : "✖ Tutup Tugas";
+    if (!isOpen) task.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
 
 <!-- PDF.js: merender halaman PDF menjadi kanvas agar dapat dibaca langsung di HP. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

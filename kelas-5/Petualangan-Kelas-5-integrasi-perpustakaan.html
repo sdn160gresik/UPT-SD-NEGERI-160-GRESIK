@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0288d1">
+<meta name="description" content="Petualangan Belajar Kelas 5 UPT SDN 160 GRESIK">
+<title>Petualangan Kelas 5 | UPT SDN 160 GRESIK</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:url('https://i.imgur.com/clG3P3n.png') no-repeat center center fixed;background-size:cover;color:#fff}
+nav{display:flex;justify-content:flex-end;align-items:center;padding:1rem 2rem;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+nav a{background:rgba(255,255,255,.95);padding:.5rem 1rem;border-radius:8px;text-decoration:none;color:#0288d1;font-weight:700;display:flex;align-items:center;gap:.4rem;transition:.3s}
+nav a:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 12px rgba(0,0,0,.2)}
+.hero-layout{width:calc(100% - 60px);max-width:1180px;margin:26px auto 10px;display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.hero-left{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px}
+.title-section{text-align:center;margin:0}
+.title-section h1{font-size:clamp(1.7rem,4vw,2.35rem);background:rgba(255,255,255,.9);display:inline-block;padding:.65rem 1.4rem;border-radius:12px;color:#0288d1;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.hero-subtitle{margin-top:12px;display:inline-block;background:rgba(255,255,255,.9);color:#555;padding:7px 16px;border-radius:10px;font-size:.85rem;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.12);text-align:center}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:30px;max-width:1100px;margin:auto}
+.map-item{background:rgba(255,255,255,.93);border-radius:15px;padding:20px;text-align:center;color:#0288d1;box-shadow:0 4px 10px rgba(0,0,0,.2);transition:transform .3s,box-shadow .3s,background .3s;text-decoration:none;font-weight:700;font-size:1.05rem;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.map-item:hover{transform:scale(1.045);background:#dff6ff;box-shadow:0 7px 16px rgba(0,0,0,.22)}
+.map-item .emoji{font-size:2.5rem;display:block;margin-bottom:10px}
+.map-description{display:block;margin-top:6px;color:#78909c;font-size:.72rem;font-weight:500;line-height:1.4}
+.map-button{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:20px;background:#0288d1;color:#fff;font-size:.72rem;font-weight:700}
+.map-item:hover .map-button{background:#7b1fa2}
+.map-item.hide-menu{display:none!important}
+.map-item.literasi-buku{border:2px solid #e8bd56;background:linear-gradient(145deg,#fffdf4,#fff)}
+.map-item.literasi-buku .map-button{background:#b87912}
+.map-item.literasi-buku:hover{background:#fff4d8}
+footer{margin-top:25px;padding:20px;text-align:center;background:rgba(255,255,255,.88);color:#78909c;box-shadow:0 -3px 10px rgba(0,0,0,.1)}
+.footer-title{color:#0288d1;font-size:1rem;font-weight:700}
+footer p{margin-top:3px;font-size:.75rem}
+audio{display:none}
+@media(max-width:768px){
+ nav{flex-direction:column;align-items:stretch;padding:1rem}
+ .nav-right{justify-content:center}
+ nav a{font-size:.8rem;padding:.5rem .7rem}
+ .hero-layout{width:calc(100% - 30px);gap:14px;margin-top:18px}
+ .hero-left{padding:5px 0}
+ .title-section h1{font-size:1.5rem}
+ .hero-subtitle{font-size:.72rem}
+ .map-grid{grid-template-columns:repeat(2,1fr);gap:12px;padding:20px 15px}
+ .map-item{font-size:1rem;padding:15px 10px;min-height:135px}
+ .map-item .emoji{font-size:2rem}
+ .map-description{font-size:.65rem}
+}
+@media(max-width:480px){
+ .map-grid{grid-template-columns:1fr}
+ .nav-right{gap:6px}
+ nav a{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-right">
+    <a href="../index.html" class="nav-link">🏠 Beranda</a>
+    <a href="#" class="nav-link">📌 Program</a>
+    <a href="galeri.html" class="nav-link">🖼️ Galeri</a>
+    <a href="kelas.html" class="nav-link">🏫 Kelas</a>
+    <a href="admin.html" class="nav-link">👨‍💼 Admin</a>
+  </div>
+</nav>
+
+<section class="hero-layout">
+  <div class="hero-left">
+    <div class="title-section"><h1>📖 Petualangan Belajar Kelas 5</h1></div>
+    <div class="hero-subtitle">🌟 Jelajahi setiap tempat, pelajari setiap ilmu, dan selesaikan setiap tantangan!</div>
+  </div>
+</section>
+
+<div class="map-grid">
+  <a href="komik/literasi.html" class="map-item" data-halaman="KOMIK">
+    <span class="emoji">📚</span>KOMIK
+    <span class="map-description">Petualangan Seru dalam Dunia Cerita Bergambar.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="istanap-pancasila/Istana_Pancasila.html" class="map-item" data-halaman="Istana Pancasila">
+    <span class="emoji">⭐</span>Istana Pancasila
+    <span class="map-description">Mengenal Pancasila dan kehidupan berbangsa.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="Pulau-Bahasa-Indonesia/pulau.html" class="map-item" data-halaman="Pulau Bahasa Indonesia">
+    <span class="emoji">📚</span>Pulau Bahasa Indonesia
+    <span class="map-description">Membaca, menulis, puisi, dan cerita.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <!-- MENU BARU: PERPUSTAKAAN CERITA -->
+  <a href="buku/Pilus-Rumput-Laut-untuk-Rasi.html" class="map-item literasi-buku" data-halaman="Pilus Rumput Laut untuk Rasi">
+    <span class="emoji">📖</span>Perpustakaan Cerita
+    <span class="map-description">Baca buku Pilus Rumput Laut untuk Rasi dan temukan pesan menjaga laut.</span>
+    <span class="map-button">📘 Baca Buku</span>
+  </a>
+
+  <a href="lembah/lembah.html" class="map-item" data-halaman="Lembah Matematika">
+    <span class="emoji">⛰️</span>Lembah Matematika
+    <span class="map-description">Berhitung, logika, dan pemecahan masalah.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="hutan/hutan.html" class="map-item" data-halaman="Hutan IPAS">
+    <span class="emoji">🌿</span>Hutan IPAS
+    <span class="map-description">Menjelajahi makhluk hidup dan lingkungan.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="Gunung-Seni-Budaya/gunung.html" class="map-item" data-halaman="Gunung Seni Budaya">
+    <span class="emoji">🎨</span>Gunung Seni Budaya
+    <span class="map-description">Berkarya melalui seni dan budaya.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="Basa_Jawa/landing-page-bahasa-jawa.html" class="map-item" data-halaman="Desa Bahasa Jawa">
+    <span class="emoji">🏡</span>Desa Bahasa Jawa
+    <span class="map-description">Sinau Basa Jawa lan budaya.</span>
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="koding/index.html" class="map-item" data-halaman="Koding">
+    <span class="emoji">💻</span>KODING
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="koding2/index.html" class="map-item hide-menu" data-halaman="Koding 2">
+    <span class="emoji">💻</span>KODING-2
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="koding/mode3/index.html" class="map-item hide-menu" data-halaman="Koding 3">
+    <span class="emoji">💻</span>KODING-3
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="koding/mode4/index.html" class="map-item hide-menu" data-halaman="Koding 4">
+    <span class="emoji">💻</span>KODING-4
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="koding/mode5/index.html" class="map-item hide-menu" data-halaman="Koding 5">
+    <span class="emoji">💻</span>KODING-5
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="tugas/tugas.html" class="map-item" data-halaman="Tugas Kelas 5">
+    <span class="emoji">🧠</span>Tugas
+    <span class="map-description">Kerjakan berbagai tugas pembelajaran.</span>
+    <span class="map-button">🚀 Buka Tugas</span>
+  </a>
+
+  <a href="sts/sts.html" class="map-item" data-halaman="STS">
+    <span class="emoji">📝</span>STS
+    <span class="map-description">Kerjakan Sumatif Tengah Semester.</span>
+    <span class="map-button">🚀 Mulai STS</span>
+  </a>
+
+  <a href="SAS/SAS.html" class="map-item" data-halaman="SAS">
+    <span class="emoji">📝</span>SAS
+    <span class="map-description">Kerjakan Sumatif Akhir Semester.</span>
+    <span class="map-button">🚀 Mulai SAS</span>
+  </a>
+
+  <a href="lembah/uji_coba/soal-wisata1_cba.html" class="map-item hide-menu" data-halaman="Uji Coba">
+    <span class="emoji">🧪</span>Uji Coba
+    <span class="map-button">🚀 Mulai</span>
+  </a>
+
+  <a href="../dashboard_guru/dashboard-guru.html" class="map-item hide-menu" data-halaman="Dashboard Guru">
+    <span class="emoji">👨‍🏫</span>Dashboard Guru
+    <span class="map-button">🚀 Buka</span>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-title">📚 Petualangan Belajar Kelas 5</div>
+  <p>UPT SD NEGERI 160 GRESIK</p>
+  <p>Belajar • Berpetualang • Berkarya</p>
+</footer>
+
+<script>
+const buttonSound = document.getElementById("buttonSound");
+function playButtonSound(){
+  if(!buttonSound) return;
+  try{
+    buttonSound.currentTime=0;
+    const promise=buttonSound.play();
+    if(promise!==undefined) promise.catch(function(){});
+  }catch(error){console.log("Audio tidak dapat diputar:",error);}
+}
+document.querySelectorAll(".map-item,.nav-link").forEach(function(element){
+  element.addEventListener("click",function(){playButtonSound();});
+});
+console.log("Petualangan Kelas 5 aktif.");
+</script>
+</body>
+</html>
